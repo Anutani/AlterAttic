@@ -30,3 +30,22 @@ firebase use <your-firebase-project-id>
 firebase hosting:channel:deploy preview   # temporary preview link, the live site is untouched
 firebase deploy --only hosting            # publish to alterattic.in
 ```
+
+## Admin: show, hide and add videos and testimonials
+
+Open `https://alterattic.in/admin` and sign in with the admin password. From there you can:
+
+- Show or hide any video in My Work. Hidden videos stay saved so you can show them again.
+- Add a video by pasting a YouTube or Instagram link.
+- Show or hide each client testimonial, or add a new one.
+- Show or hide the Sales videos section.
+
+Click **Save changes**. The site updates about a minute later through Vercel.
+
+Setup in Vercel (Project → Settings → Environment Variables):
+
+- `ADMIN_PASSWORD`: the password you sign in with. Use a long one.
+- `GITHUB_TOKEN`: a fine-grained GitHub token with Contents: Read and write on this repository only.
+- `GITHUB_REPO` and `GITHUB_BRANCH` (optional): default to `Anutani/AlterAttic` and `main`.
+
+The site content lives in the `site-data` block of `src/index.html` and `public/index.html`. The admin API is `api/admin.js`. After a save it commits both files, so the local copies stay in step with the live site. Run `node scripts/prerender.js` after larger layout changes.
